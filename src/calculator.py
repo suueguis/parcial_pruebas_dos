@@ -7,17 +7,20 @@ class MobileRechargeCalculator:
     BONUS_THRESHOLD_HIGH = 30000
     BONUS_MEDIUM = 10
     BONUS_HIGH = 25
+    PREMIUM_BONUS = 5
 
     def calculate(self, amount: float, is_premium: bool = False) -> dict:
         self._validate_amount(amount)
         base_bonus = self._get_base_bonus(amount)
-        bonus_data = round(amount * base_bonus / 100, 2)
+        premium_bonus = self.PREMIUM_BONUS if is_premium else 0
+        total_bonus = base_bonus + premium_bonus
+        bonus_data = round(amount * total_bonus / 100, 2)
         final_value = round(amount + bonus_data, 2)
         return {
             "original_amount": amount,
             "base_bonus_percentage": base_bonus,
-            "premium_bonus_percentage": 0,
-            "total_bonus_percentage": base_bonus,
+            "premium_bonus_percentage": premium_bonus,
+            "total_bonus_percentage": total_bonus,
             "bonus_data": bonus_data,
             "final_value": final_value,
             "is_premium": is_premium,
