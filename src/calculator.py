@@ -4,7 +4,9 @@ class MobileRechargeCalculator:
     MIN_AMOUNT = 1000
     MAX_AMOUNT = 50000
     BONUS_THRESHOLD_MEDIUM = 10000
+    BONUS_THRESHOLD_HIGH = 30000
     BONUS_MEDIUM = 10
+    BONUS_HIGH = 25
 
     def calculate(self, amount: float, is_premium: bool = False) -> dict:
         self._validate_amount(amount)
@@ -28,8 +30,8 @@ class MobileRechargeCalculator:
             )
 
     def _get_base_bonus(self, amount: float) -> float:
-        if amount >= 30000:
-            return 25
+        if amount >= self.BONUS_THRESHOLD_HIGH:
+            return self.BONUS_HIGH
         if amount >= self.BONUS_THRESHOLD_MEDIUM:
             return self.BONUS_MEDIUM
         return 0
