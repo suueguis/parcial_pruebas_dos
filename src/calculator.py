@@ -8,7 +8,7 @@ class MobileRechargeCalculator:
 
     def calculate(self, amount: float, is_premium: bool = False) -> dict:
         self._validate_amount(amount)
-        base_bonus = self.BONUS_MEDIUM if amount >= self.BONUS_THRESHOLD_MEDIUM else 0
+        base_bonus = self._get_base_bonus(amount)
         bonus_data = round(amount * base_bonus / 100, 2)
         final_value = round(amount + bonus_data, 2)
         return {
@@ -26,3 +26,8 @@ class MobileRechargeCalculator:
             raise ValueError(
                 f"El monto debe estar entre ${self.MIN_AMOUNT:,} y ${self.MAX_AMOUNT:,}"
             )
+
+    def _get_base_bonus(self, amount: float) -> float:
+        if amount >= self.BONUS_THRESHOLD_MEDIUM:
+            return self.BONUS_MEDIUM
+        return 0
