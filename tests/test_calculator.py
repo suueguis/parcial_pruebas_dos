@@ -70,3 +70,29 @@ class TestBaseBonusHigh:
         result = calculator.calculate(40000)
         assert result["bonus_data"] == pytest.approx(10000.0)
         assert result["final_value"] == pytest.approx(50000.0)
+
+
+class TestPremiumBonus:
+    def test_premium_user_gets_5_percent_additional_bonus(self, calculator):
+        result = calculator.calculate(10000, is_premium=True)
+        assert result["premium_bonus_percentage"] == 5
+        assert result["total_bonus_percentage"] == 15
+
+    def test_premium_user_final_value_with_10_percent_base(self, calculator):
+        result = calculator.calculate(10000, is_premium=True)
+        assert result["final_value"] == pytest.approx(11500.0)
+
+    def test_premium_user_with_25_percent_base_gets_30_total(self, calculator):
+        result = calculator.calculate(30000, is_premium=True)
+        assert result["total_bonus_percentage"] == 30
+        assert result["final_value"] == pytest.approx(39000.0)
+
+    def test_premium_user_without_base_bonus_gets_5_percent(self, calculator):
+        result = calculator.calculate(5000, is_premium=True)
+        assert result["premium_bonus_percentage"] == 5
+        assert result["total_bonus_percentage"] == 5
+        assert result["final_value"] == pytest.approx(5250.0)
+
+    def test_standard_user_gets_no_premium_bonus(self, calculator):
+        result = calculator.calculate(10000, is_premium=False)
+        assert result["premium_bonus_percentage"] == 0
