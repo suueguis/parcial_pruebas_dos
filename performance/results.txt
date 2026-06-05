@@ -1,0 +1,61 @@
+========================================================
+RESULTADOS DE PRUEBA DE CARGA - RecargaYa S.A.S. API
+========================================================
+Fecha de ejecución : 2026-06-05
+Herramienta        : Locust 2.44.1
+Entorno            : Local (Windows 11, Python 3.12, Uvicorn)
+
+CONFIGURACIÓN
+--------------
+Usuarios simultáneos : 30
+Spawn rate           : 10 usuarios/segundo
+Duración             : 30 segundos
+Host                 : http://127.0.0.1:8000
+Script               : performance/locustfile.py
+
+RESULTADOS FINALES
+-------------------
+Endpoint                | Reqs  | Fallas | Avg  | Min | Max  | Med | RPS
+------------------------|-------|--------|------|-----|------|-----|------
+POST /calculate-recharge| 2455  | 0 (0%) | 3ms  | 1ms | 26ms | 3ms | 83.3
+GET  /health            |  307  | 0 (0%) | 2ms  | 0ms | 17ms | 2ms | 10.4
+TOTAL (Aggregated)      | 2762  | 0 (0%) | 3ms  | 0ms | 26ms | 3ms | 93.7
+
+PERCENTILES DE TIEMPO DE RESPUESTA (/calculate-recharge)
+----------------------------------------------------------
+  P50  =   3 ms
+  P66  =   3 ms
+  P75  =   4 ms
+  P80  =   4 ms
+  P90  =   4 ms
+  P95  =   5 ms   ✅ CUMPLE REQUISITO (< 300ms)
+  P98  =   7 ms
+  P99  =  13 ms
+  P99.9=  20 ms
+  P100 =  26 ms
+
+VEREDICTO
+----------
+✅ REQUISITO CUMPLIDO: P95 = 5ms < 300ms con 30 usuarios simultáneos
+✅ Tasa de error: 0% (0 fallas en 2762 solicitudes)
+✅ Throughput: ~93.7 req/s con 30 usuarios concurrentes
+
+COMANDO PARA REPRODUCIR LA PRUEBA
+------------------------------------
+# 1. Levantar la API en una terminal:
+uvicorn src.main:app --host 127.0.0.1 --port 8000
+
+# 2. Ejecutar Locust en modo headless (en otra terminal):
+locust -f performance/locustfile.py \
+       --headless \
+       --users 30 \
+       --spawn-rate 10 \
+       --run-time 30s \
+       --host http://127.0.0.1:8000 \
+       --csv performance/locust_results
+
+# 3. Ver reporte HTML interactivo (abre navegador en http://localhost:8089):
+locust -f performance/locustfile.py \
+       --users 30 \
+       --spawn-rate 10 \
+       --host http://127.0.0.1:8000
