@@ -5,10 +5,7 @@ class MobileRechargeCalculator:
     MAX_AMOUNT = 50000
 
     def calculate(self, amount: float, is_premium: bool = False) -> dict:
-        if not (self.MIN_AMOUNT <= amount <= self.MAX_AMOUNT):
-            raise ValueError(
-                f"El monto debe estar entre ${self.MIN_AMOUNT:,} y ${self.MAX_AMOUNT:,}"
-            )
+        self._validate_amount(amount)
         return {
             "original_amount": amount,
             "base_bonus_percentage": 0,
@@ -18,3 +15,9 @@ class MobileRechargeCalculator:
             "final_value": amount,
             "is_premium": is_premium,
         }
+
+    def _validate_amount(self, amount: float) -> None:
+        if not (self.MIN_AMOUNT <= amount <= self.MAX_AMOUNT):
+            raise ValueError(
+                f"El monto debe estar entre ${self.MIN_AMOUNT:,} y ${self.MAX_AMOUNT:,}"
+            )
