@@ -28,6 +28,8 @@ class MobileRechargeCalculator:
             )
 
     def _get_base_bonus(self, amount: float) -> float:
+        if amount >= 30000:
+            return 25
         if amount >= self.BONUS_THRESHOLD_MEDIUM:
             return self.BONUS_MEDIUM
         return 0
