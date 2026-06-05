@@ -23,3 +23,27 @@ class TestRangeValidation:
     def test_reject_negative_amount(self, calculator):
         with pytest.raises(ValueError):
             calculator.calculate(-500)
+
+
+class TestBaseBonusMedium:
+    def test_amount_at_10000_gets_10_percent_base_bonus(self, calculator):
+        result = calculator.calculate(10000)
+        assert result["base_bonus_percentage"] == 10
+
+    def test_amount_at_10000_final_value_includes_bonus(self, calculator):
+        result = calculator.calculate(10000)
+        assert result["final_value"] == pytest.approx(11000.0)
+
+    def test_amount_below_10000_gets_no_bonus(self, calculator):
+        result = calculator.calculate(9999)
+        assert result["base_bonus_percentage"] == 0
+
+    def test_minimum_valid_amount_gets_no_bonus(self, calculator):
+        result = calculator.calculate(1000)
+        assert result["base_bonus_percentage"] == 0
+        assert result["final_value"] == pytest.approx(1000.0)
+
+    def test_bonus_data_calculated_correctly_for_10_percent(self, calculator):
+        result = calculator.calculate(20000)
+        assert result["bonus_data"] == pytest.approx(2000.0)
+        assert result["final_value"] == pytest.approx(22000.0)
